@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+        }
+
+        .form-section {
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .quotation-input {
+            margin-bottom: 30px;
+        }
+
+        .quotation-input label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .quotation-input input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .quotation-input input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .item-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 80px;
+            gap: 15px;
+            align-items: end;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input {
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+            color: white;
+            font-size: 1.1rem;
+            padding: 15px 30px;
+            margin-top: 20px;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(81, 207, 102, 0.4);
+        }
+
+        .invoice-table {
+            margin-top: 30px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            transition: background-color 0.3s ease;
+        }
+
+        tr:hover td {
+            background-color: #f8f9fa;
+        }
+
+        .remove-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .remove-btn:hover {
+            background: #ee5a24;
+            transform: scale(1.05);
+        }
+
+        .totals {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .totals div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 1.1rem;
+        }
+
+        .totals div:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #667eea;
+            padding-top: 15px;
+            border-top: 2px solid #667eea;
+        }
+
+        .print-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* Print Styles */
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+
+            body {
+                background: white !important;
+                padding: 0;
+                margin: 0;
+                font-family: Arial, sans-serif;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .header {
+                display: none !important;
+            }
+
+            .form-section {
+                display: none !important;
+            }
+
+            .invoice-table {
+                box-shadow: none;
+                background: white !important;
+                border-radius: 0;
+                margin: 0;
+                padding: 0;
+            }
+
+            .quotation-header {
+                background: white !important;
+                color: black !important;
+                border-bottom: 1px solid black;
+                font-size: 14pt;
+                font-weight: bold;
+                page-break-after: avoid;
+                padding: 10px 0;
+                margin: 0;
+                text-align: left;
+            }
+
+            .print-table {
+                width: 100%;
+                border-collapse: collapse;
+                background: white !important;
+                page-break-inside: avoid;
+                margin-bottom: 10px;
+            }
+
+            .print-table thead {
+                display: table-header-group;
+            }
+
+            .print-table th {
+                background: white !important;
+                color: black !important;
+                border: 1px solid black !important;
+                padding: 8px;
+                font-weight: bold;
+                text-align: left;
+                font-size: 11pt;
+                page-break-after: avoid;
+            }
+
+            .print-table td {
+                border: 1px solid black !important;
+                padding: 8px;
+                background: white !important;
+                color: black !important;
+                font-size: 11pt;
+                page-break-inside: avoid;
+            }
+
+            .print-table tbody tr {
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+
+            .page-break {
+                page-break-before: always;
+                margin-top: 20px;
+            }
+
+            .remove-btn {
+                display: none !important;
+            }
+
+            .totals {
+                box-shadow: none;
+                border: 1px solid black;
+                background: white !important;
+                margin-top: 10px;
+                page-break-inside: avoid;
+            }
+
+            .totals div {
+                color: black !important;
+                border-bottom: 1px solid black;
+            }
+
+            .print-section {
+                display: none !important;
+            }
+
+            .regular-table {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            /* Ensure proper page breaks */
+            @page {
+                margin: 1in;
+                size: A4;
+            }
+        }
+
+        .print-only {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .item-form {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-section">
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 30px;">
+                <div class="quotation-input" style="margin-bottom: 0;">
+                    <label for="quotationFor">Quotation For:</label>
+                    <input type="text" id="quotationFor" placeholder="Enter company/person name (e.g., GGS Sangrur)">
+                </div>
+                <div class="quotation-input" style="margin-bottom: 0;">
+                    <label for="gstPercentage">GST Percentage:</label>
+                    <input type="number" id="gstPercentage" placeholder="18" value="18" min="0" max="100" step="0.01">
+                </div>
+            </div>
+
+            <div class="item-form">
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" id="itemName" placeholder="Enter item name">
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="quantity" placeholder="0" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Rate (Pre-GST)</label>
+                    <input type="number" id="rate" placeholder="0" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-primary" onclick="addItem()">Add Item</button>
+                </div>
+            </div>
+
+            <div class="print-section">
+                <button class="btn btn-success" onclick="generatePDF()">🖨️ Generate PDF View</button>
+            </div>
+        </div>
+
+        <div class="invoice-table" id="invoiceSection">
+            <h2 style="padding: 20px; margin: 0; background: #f8f9fa; border-bottom: 2px solid #e9ecef;" class="quotation-header">
+                Quotation for: <span id="quotationTitle">Enter quotation details above</span>
+            </h2>
+            
+            <table id="invoiceTable" class="regular-table">
+                <thead>
+                    <tr>
+                        <th>S.No.</th>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Rate (Pre-GST)</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="invoiceBody">
+                </tbody>
+            </table>
+
+            <!-- Print-only paginated tables -->
+            <div id="printTables" class="print-only"></div>
+
+            <div class="totals" id="totalsSection">
+                <div>
+                    <span>Pre-GST Total:</span>
+                    <span id="preGstTotal">₹0</span>
+                </div>
+                <div>
+                    <span>GST (18%):</span>
+                    <span id="gstAmount">₹0</span>
+                </div>
+                <div>
+                    <span>Grand Total:</span>
+                    <span id="grandTotal">₹0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let itemCounter = 0;
+        let items = [];
+
+        function addItem() {
+            const itemName = document.getElementById('itemName').value.trim();
+            const quantity = parseFloat(document.getElementById('quantity').value) || 0;
+            const rate = parseFloat(document.getElementById('rate').value) || 0;
+
+            if (!itemName) {
+                alert('Please enter item name');
+                return;
+            }
+
+            if (quantity <= 0) {
+                alert('Please enter valid quantity');
+                return;
+            }
+
+            if (rate <= 0) {
+                alert('Please enter valid rate');
+                return;
+            }
+
+            itemCounter++;
+            const amount = quantity * rate;
+            
+            const item = {
+                id: itemCounter,
+                sno: itemCounter,
+                name: itemName,
+                quantity: quantity,
+                rate: rate,
+                amount: amount
+            };
+
+            items.push(item);
+            renderTable();
+            clearForm();
+            updateQuotationTitle();
+        }
+
+        function removeItem(id) {
+            items = items.filter(item => item.id !== id);
+            // Renumber items
+            items.forEach((item, index) => {
+                item.sno = index + 1;
+            });
+            renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('invoiceBody');
+            tbody.innerHTML = '';
+
+            items.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.sno}</td>
+                    <td>${item.name}</td>
+                    <td>${item.quantity}</td>
+                    <td>₹${item.rate.toFixed(2)}</td>
+                    <td>₹${item.amount.toFixed(2)}</td>
+                    <td><button class="remove-btn" onclick="removeItem(${item.id})">Remove</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            updateTotals();
+            generatePrintTables(); // Generate print tables whenever items change
+        }
+
+        function updateTotals() {
+            const preGstTotal = items.reduce((sum, item) => sum + item.amount, 0);
+            const gstPercentage = parseFloat(document.getElementById('gstPercentage').value) || 18;
+            const gstAmount = preGstTotal * (gstPercentage / 100);
+            const grandTotal = preGstTotal + gstAmount;
+
+            document.getElementById('preGstTotal').textContent = `₹${preGstTotal.toFixed(2)}`;
+            document.getElementById('gstAmount').textContent = `₹${gstAmount.toFixed(2)}`;
+            document.getElementById('grandTotal').textContent = `₹${grandTotal.toFixed(2)}`;
+            
+            // Update GST label
+            document.querySelector('.totals div:nth-child(2) span:first-child').textContent = `GST (${gstPercentage}%):`;
+        }
+
+        function updateQuotationTitle() {
+            const quotationFor = document.getElementById('quotationFor').value.trim();
+            const titleElement = document.getElementById('quotationTitle');
+            
+            if (quotationFor) {
+                titleElement.textContent = quotationFor;
+            } else {
+                titleElement.textContent = 'Enter quotation details above';
+            }
+        }
+
+        function clearForm() {
+            document.getElementById('itemName').value = '';
+            document.getElementById('quantity').value = '';
+            document.getElementById('rate').value = '';
+            document.getElementById('itemName').focus();
+        }
+
+        function generatePrintTables() {
+            const printTablesContainer = document.getElementById('printTables');
+            printTablesContainer.innerHTML = '';
+            
+            if (items.length === 0) return;
+            
+            const itemsPerPage = 25; // Increased items per page
+            const totalPages = Math.ceil(items.length / itemsPerPage);
+            
+            for (let page = 0; page < totalPages; page++) {
+                const startIndex = page * itemsPerPage;
+                const endIndex = Math.min(startIndex + itemsPerPage, items.length);
+                const pageItems = items.slice(startIndex, endIndex);
+                
+                // Create page break div (only for pages after first)
+                const pageDiv = document.createElement('div');
+                if (page > 0) {
+                    pageDiv.className = 'page-break';
+                }
+                
+                // Create table for this page
+                const table = document.createElement('table');
+                table.className = 'print-table';
+                
+                // Add header
+                const thead = document.createElement('thead');
+                thead.innerHTML = `
+                    <tr>
+                        <th style="width: 8%;">S.No.</th>
+                        <th style="width: 40%;">Item</th>
+                        <th style="width: 12%;">Quantity</th>
+                        <th style="width: 20%;">Rate (Pre-GST)</th>
+                        <th style="width: 20%;">Amount</th>
+                    </tr>
+                `;
+                table.appendChild(thead);
+                
+                // Add body
+                const tbody = document.createElement('tbody');
+                pageItems.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${item.sno}</td>
+                        <td>${item.name}</td>
+                        <td>${item.quantity}</td>
+                        <td>₹${item.rate.toFixed(2)}</td>
+                        <td>₹${item.amount.toFixed(2)}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                table.appendChild(tbody);
+                
+                pageDiv.appendChild(table);
+                printTablesContainer.appendChild(pageDiv);
+            }
+        }
+
+        function generatePDF() {
+            updateQuotationTitle();
+            generatePrintTables();
+            
+            // Trigger print dialog
+            window.print();
+        }
+
+        // Update quotation title and totals when typing
+        document.getElementById('quotationFor').addEventListener('input', updateQuotationTitle);
+        document.getElementById('gstPercentage').addEventListener('input', updateTotals);
+
+        // Add item on Enter key
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addItem();
+            }
+        });
+
+        // Initialize
+        updateQuotationTitle();
+    </script>
+</body>
+</html>
